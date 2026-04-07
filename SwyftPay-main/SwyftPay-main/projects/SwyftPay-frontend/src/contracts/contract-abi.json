@@ -1,0 +1,24 @@
+{
+    "name": "ShadowMonarchContract",
+    "description": "Smart contract ABI for the Shadow Monarch system.",
+    "methods": [
+        {
+            "name": "activateSystem",
+            "args": [
+                { "type": "string", "name": "userId" },
+                { "type": "uint64", "name": "accessLevel" }
+            ],
+            "returns": { "type": "string" },
+            "desc": "Activates user system access within the shadow monarch hierarchy."
+        },
+        {
+            "name": "transferFunds",
+            "args": [
+                { "type": "address", "name": "recipient" },
+                { "type": "uint64", "name": "amount" }
+            ],
+            "returns": { "type": "void" },
+            "desc": "Transfers algos associated with the contract to a recipient address in connection with SwyftPay logic."
+        }
+    ]
+}

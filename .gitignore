@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+shadow-monarch-project/node_modules/
+SwyftPay-main/*/node_modules/
+
+# Environment Variables
+.env
+backend/.env
+SwyftPay-main/*/.env
+
+# AI & AI Logs
+.gemini/
+brain/
+agent/
+*.log
+
+# System Files
+.DS_Store
+Thumbs.db
+dist/
+build/
+.next/
+out/

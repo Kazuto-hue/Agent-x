@@ -1,0 +1,50 @@
+{
+  "name": "SwyftPay-frontend",
+  "version": "0.3.0",
+  "author": {
+    "name": "Darshan Krishna N",
+    "email": "80464993+DarshanKrishna-DK@users.noreply.github.com"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0",
+    "npm": ">=9.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^18.17.14",
+    "@types/react": "^18.2.11",
+    "@types/react-dom": "^18.2.4",
+    "@vitejs/plugin-react": "^4.2.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.1.6",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "algosdk": "^3.0.0",
+    "framer-motion": "^12.38.0",
+
+    "lucide-react": "^1.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.14.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

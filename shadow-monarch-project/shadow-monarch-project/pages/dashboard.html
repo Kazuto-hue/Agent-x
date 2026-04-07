@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Monarch — System Dashboard</title>
+  <link rel="stylesheet" href="../css/globals.css" />
+  <style>
+    body {
+      font-family: var(--font-body);
+      min-height: 100vh;
+      background: var(--void);
+      display: flex;
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      width: 240px;
+      min-height: 100vh;
+      background: rgba(13, 13, 26, 0.85);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 100;
+    }
+
+    .sb-logo {
+      padding: 24px 20px 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .sb-profile {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+
+    .sb-avatar-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+
+    .sb-avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 14px;
+      border: 2px solid rgba(115, 231, 255, 0.5);
+      transform: rotate(3deg);
+    }
+
+    .sb-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-avatar-placeholder {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--surface), rgba(115, 231, 255, 0.1));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sb-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .sb-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+    }
+
+    .sb-nav {
+      flex: 1;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      position: relative;
+    }
+
+    .sidebar-link svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .sidebar-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .sidebar-link.active {
+      color: var(--primary);
+      background: rgba(115, 231, 255, 0.1);
+      border-left: 3px solid var(--primary);
+      padding-left: 11px;
+    }
+
+    .sidebar-link.active svg {
+      stroke: var(--primary);
+    }
+
+    .sb-dot {
+      margin-left: auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: var(--glow-sm);
+      animation: pulse 2s infinite;
+    }
+
+    .sb-bottom {
+      padding: 16px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── Main ── */
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(2, 2, 11, 0.6);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    .topbar-nav button {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 4px 0 20px;
+      margin-bottom: -22px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.35);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .topbar-nav button.active {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .topbar-nav button:hover:not(.active) {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .icon-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(115, 231, 255, 0.4);
+      background: linear-gradient(135deg, var(--surface), rgba(115, 231, 255, 0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* ── Content ── */
+    .content {
+      flex: 1;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 24px;
+    }
+
+    /* Profile card */
+    .profile-card {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-rank {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      background: rgba(115, 231, 255, 0.1);
+      border: 1px solid rgba(115, 231, 255, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .profile-img-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--surface), rgba(115, 231, 255, 0.05));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-img-placeholder {
+      font-size: 80px;
+      line-height: 1;
+      filter: grayscale(0.3);
+    }
+
+    .profile-name-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .profile-name span {
+      color: var(--primary);
+    }
+
+    .profile-subtitle {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .profile-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .profile-level-num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .profile-level-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+
+    .profile-rank-badge {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-sm);
+    }
+
+    /* Points grid */
+    .points-grid {
+      grid-column: 1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .point-card {
+      padding: 16px;
+    }
+
+    .point-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .point-value {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .point-cyan {
+      color: var(--primary);
+    }
+
+    .point-purple {
+      color: var(--secondary);
+    }
+
+    /* Attributes */
+    .attrs-card {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      padding: 32px;
+    }
+
+    .attrs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .attrs-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .attrs-search {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .attrs-search svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .attr-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .attr-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .attr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .attr-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .attr-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-sm);
+    }
+
+    /* Skills */
+    .skills-col {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .skills-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skills-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .skills-view-all {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .skill-card {
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .skill-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .skill-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(115, 231, 255, 0.08);
+      border: 1px solid rgba(115, 231, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .skill-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 6px;
+      transition: color 0.2s;
+    }
+
+    .skill-card:hover .skill-name {
+      color: var(--primary);
+    }
+
+    .skill-desc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.6;
+    }
+
+    .passive-card {
+      background: linear-gradient(90deg, rgba(146, 155, 250, 0.12), transparent);
+      border-left: 4px solid var(--secondary);
+      padding: 20px 20px 20px 24px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .passive-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .passive-tag svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--secondary);
+    }
+
+    .passive-tag span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .passive-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .passive-desc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.6;
+    }
+
+    /* EXP footer */
+    .exp-footer {
+      grid-column: 1 / 4;
+      padding: 24px 28px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .exp-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .exp-label {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+    }
+
+    .exp-pct {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+    }
+
+    .exp-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .exp-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 99px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .exp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-dim), var(--primary), var(--primary-dim));
+      background-size: 200% 100%;
+      border-radius: 99px;
+      box-shadow: 0 0 16px rgba(115, 231, 255, 0.5);
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200%
+      }
+
+      100% {
+        background-position: -200%
+      }
+    }
+
+    /* Mobile hamburger */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 4px;
+    }
+
+    .menu-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    @media (max-width: 900px) {
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+
+      #sidebar.sidebar-open {
+        transform: translateX(0);
+      }
+
+      .menu-btn {
+        display: flex;
+      }
+
+      .content {
+        grid-template-columns: 1fr 1fr;
+        padding: 20px;
+      }
+
+      .profile-card {
+        grid-column: 1;
+      }
+
+      .points-grid {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .attrs-card {
+        grid-column: 1 / 3;
+        grid-row: 2;
+      }
+
+      .skills-col {
+        grid-column: 1 / 3;
+        grid-row: 3;
+      }
+
+      .exp-footer {
+        grid-column: 1 / 3;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card,
+      .points-grid,
+      .attrs-card,
+      .skills-col,
+      .exp-footer {
+        grid-column: 1;
+      }
+
+      .points-grid {
+        grid-row: auto;
+      }
+
+      .attrs-card {
+        grid-row: auto;
+      }
+
+      .skills-col {
+        grid-row: auto;
+      }
+    }
+  </style>
+</head>
+
+<body class="scanlines">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="sb-logo">System Status</div>
+
+    <div class="sb-profile">
+      <div class="sb-avatar-wrap">
+        <img src="../apa ajalah.jpg" alt="Profile" style="width:100%; height:100%; object-fit:cover;" />
+      </div>
+      <div class="sb-name">Statue of God</div>
+      <div class="sb-title">Level 120 · Creator of Architect</div>
+    </div>
+
+    <nav class="sb-nav">
+      <a class="sidebar-link active" data-page="dashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        Dashboard
+        <div class="sb-dot"></div>
+      </a>
+      <a class="sidebar-link" data-page="inventory" href="dashboard.html">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        </svg>
+        Inventory
+      </a>
+      <a class="sidebar-link" data-page="assets" href="finance.html">
+        <svg viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        Assets
+      </a>
+      <a class="sidebar-link" data-page="automations" href="finance.html">
+        <svg viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        Automations
+      </a>
+      <a class="sidebar-link" data-page="history" href="finance.html">
+        <svg viewBox="0 0 24 24">
+          <polyline points="12 8 12 12 14 14" />
+          <path d="M3.05 11a9 9 0 1 0 .5-3" />
+          <polyline points="3 3 3 9 9 9" />
+        </svg>
+        History
+      </a>
+    </nav>
+
+    <div class="sb-bottom">
+      <a class="btn-primary" style="text-align:center;text-decoration:none;display:block;" href="finance.html">↑
+        Ascend</a>
+      <a class="sidebar-link" href="#" onclick="handleLogout(event)" style="color:rgba(255,255,255,0.3);">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Log Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div id="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <nav class="topbar-nav">
+        <button class="active">Inventory</button>
+        <button onclick="window.location.href='finance.html'">Skills</button>
+        <button onclick="window.location.href='finance.html'">Quests</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="menu-btn" id="sidebar-toggle">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <button class="icon-btn" title="Notifications">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+        <button class="icon-btn" title="Settings">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <div class="avatar-sm">✦</div>
+      </div>
+    </header>
+
+    <!-- Dashboard grid -->
+    <div class="content">
+
+      <!-- Profile card -->
+      <div class="glass profile-card anim-card">
+        <div class="profile-rank">S-Rank</div>
+        <div class="profile-img-wrap">
+          <img src="../apa ajalah.jpg" alt="Profile" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <div class="profile-name-label">Name</div>
+        <div class="profile-name">Statue <span>of God</span></div>
+        <div class="profile-subtitle">Creator of Architect</div>
+        <div class="profile-footer">
+          <div>
+            <div class="profile-level-num" data-counter="120">0</div>
+            <div class="profile-level-label">Awakened ◈</div>
+          </div>
+          <div>
+            <div
+              style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.35);text-transform:uppercase;text-align:right;">
+              Rank</div>
+            <div class="profile-rank-badge">S</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Points -->
+      <div class="points-grid">
+        <div class="glass point-card anim-card">
+          <div class="point-label">Mana Points</div>
+          <div class="point-value point-cyan">INFINITE</div>
+        </div>
+        <div class="glass point-card anim-card">
+          <div class="point-label">Fatigue</div>
+          <div class="point-value point-purple">ZERO</div>
+        </div>
+      </div>
+
+      <!-- Attributes -->
+      <div class="glass attrs-card anim-card">
+        <div class="attrs-header">
+          <div class="attrs-title">Attributes</div>
+          <div class="attrs-search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="attr-row">
+          <div class="attr-top">
+            <div class="attr-name">Strength</div>
+            <div class="attr-val">250</div>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" data-width="62.5%"></div>
+          </div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-top">
+            <div class="attr-name">Agility</div>
+            <div class="attr-val">310</div>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" data-width="77.5%"></div>
+          </div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-top">
+            <div class="attr-name">Intelligence</div>
+            <div class="attr-val">180</div>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" data-width="45%"></div>
+          </div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-top">
+            <div class="attr-name">Sense</div>
+            <div class="attr-val">220</div>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" data-width="55%"></div>
+          </div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-top">
+            <div class="attr-name">Stamina</div>
+            <div class="attr-val">200</div>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" data-width="50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills-col">
+        <div class="skills-header">
+          <div class="skills-title">Active Skills</div>
+          <button class="skills-view-all">View All</button>
+        </div>
+
+        <div class="glass skill-card anim-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <div>
+            <div class="skill-name">ASHBORN</div>
+            <div class="skill-desc">Swap location with a designated shadow soldier. No distance limit. Cooldown: 2
+              hours.</div>
+          </div>
+        </div>
+
+        <div class="glass skill-card anim-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <div class="skill-name">IGRIS</div>
+            <div class="skill-desc">Control physical objects through mana. An advanced form of psychokinesis.</div>
+          </div>
+        </div>
+
+        <div class="glass skill-card anim-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </div>
+          <div>
+            <div class="skill-name">THOMAS</div>
+            <div class="skill-desc">Boosts the stats of shadow soldiers by 50% within a specific area of influence.
+            </div>
+          </div>
+        </div>
+
+        <div class="passive-card anim-card">
+          <div class="passive-tag">
+            <svg viewBox="0 0 24 24">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>Passive Skill</span>
+          </div>
+          <div class="passive-name">The Heart of the Black Heart</div>
+          <div class="passive-desc">Grants infinite stamina and massive mana regeneration.</div>
+        </div>
+      </div>
+
+      <!-- EXP bar -->
+      <div class="glass exp-footer anim-card">
+        <div class="exp-header">
+          <div class="exp-left">
+            <div class="exp-label">EXP</div>
+            <div class="exp-pct">98.5% to next level</div>
+          </div>
+          <div class="exp-num">9,850,000 / 10,000,000</div>
+        </div>
+        <div class="exp-track">
+          <div class="exp-bar-fill" data-width="98.5%" style="width:0%"></div>
+        </div>
+      </div>
+    </div><!-- /content -->
+  </div><!-- /main -->
+
+  <script src="../js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Auth Guard
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+          window.location.replace('login.html');
+          return;
+      }
+
+      // 2. Load Dashboard Data
+      try {
+          const profile = await window.SysteApi.dashboard.getProfile();
+          const overview = await window.SysteApi.dashboard.getOverview();
+
+          console.log("[Backend] Data Loaded:", profile, overview);
+
+          // Update Profile Header
+          const user = JSON.parse(localStorage.getItem('user'));
+          if (user) {
+              document.querySelector('.sb-name').textContent = user.username.toUpperCase();
+              document.querySelector('.profile-name span').textContent = user.username.split('_')[1] || user.username;
+          }
+
+          // Update Stats
+          document.querySelector('.profile-level-num').textContent = profile.level;
+          document.querySelector('.profile-rank-badge').textContent = profile.rank;
+
+          // Update Attributes
+          if (profile.attributes) {
+              const attrMap = {
+                  'strength': profile.attributes.strength,
+                  'agility': profile.attributes.agility,
+                  'intelligence': profile.attributes.intelligence,
+                  'sense': profile.attributes.sense,
+                  'stamina': profile.attributes.stamina,
+              };
+
+              document.querySelectorAll('.attr-row').forEach(row => {
+                  const name = row.querySelector('.attr-name').textContent.toLowerCase();
+                  if (attrMap[name]) {
+                      row.querySelector('.attr-val').textContent = attrMap[name];
+                      const fill = row.querySelector('.stat-bar-fill');
+                      if (fill) fill.style.width = (attrMap[name] / 4) + '%'; // Normalize for display
+                  }
+              });
+          }
+
+          // Update EXP
+          if (profile.exp) {
+              document.querySelector('.exp-pct').textContent = `${profile.exp.percentToNext}% to next level`;
+              document.querySelector('.exp-num').textContent = `${profile.exp.current.toLocaleString()} / ${profile.exp.max.toLocaleString()}`;
+              document.querySelector('.exp-bar-fill').style.width = profile.exp.percentToNext + '%';
+          }
+
+      } catch (err) {
+          console.error("[Backend Error]", err);
+          // Potential session expiry
+          if (err.message.includes('401') || err.message.includes('Unauthorized')) {
+              window.SysteApi.auth.logout();
+          }
+      }
+    });
+
+    function handleLogout(e) {
+      if (e) e.preventDefault();
+      window.SysteApi.auth.logout();
+    }
+  </script>
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

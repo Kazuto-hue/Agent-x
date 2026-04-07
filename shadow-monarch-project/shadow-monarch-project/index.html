@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Monarch System</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .blob1 {
+      position: fixed;
+      top: -15%;
+      left: -15%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(115, 231, 255, 0.1), transparent 70%);
+      filter: blur(120px);
+      pointer-events: none;
+      animation: pls 8s ease-in-out infinite;
+    }
+
+    .blob2 {
+      position: fixed;
+      bottom: -15%;
+      right: -15%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(146, 155, 250, 0.08), transparent 70%);
+      filter: blur(100px);
+      pointer-events: none;
+      animation: pls 8s ease-in-out infinite reverse;
+      animation-delay: 1s;
+    }
+
+    @keyframes pls {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.1)
+      }
+    }
+
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 2px 2px, rgba(115, 231, 255, 0.04) 1px, transparent 0);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .boot-card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .boot-glyph {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: 0 0 40px rgba(115, 231, 255, 0.6);
+      line-height: 1;
+      animation: glyphIn 1s ease both, glyphPulse 3s ease-in-out 1s infinite;
+    }
+
+    @keyframes glyphIn {
+      from {
+        opacity: 0;
+        transform: scale(0.6) rotate(-10deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes glyphPulse {
+
+      0%,
+      100% {
+        text-shadow: 0 0 30px rgba(115, 231, 255, 0.5);
+      }
+
+      50% {
+        text-shadow: 0 0 60px rgba(115, 231, 255, 0.9);
+      }
+    }
+
+    .boot-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .boot-title span {
+      color: var(--primary);
+    }
+
+    .boot-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .boot-progress {
+      width: 280px;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+
+    .boot-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .boot-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-dim), var(--primary));
+      border-radius: 99px;
+      width: 0%;
+      animation: bootLoad 2.5s ease-in-out 0.5s forwards;
+    }
+
+    @keyframes bootLoad {
+      to {
+        width: 100%;
+      }
+    }
+
+    .boot-pct {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      animation: fadeUp 0.6s ease 0.6s both;
+    }
+
+    .nav-link-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-link-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      color: var(--void);
+      box-shadow: 0 0 20px rgba(115, 231, 255, 0.3);
+    }
+
+    .nav-link-btn.primary:hover {
+      box-shadow: 0 0 35px rgba(115, 231, 255, 0.5);
+    }
+
+    .nav-link-btn.outline {
+      background: rgba(30, 30, 47, 0.6);
+      border: 1px solid var(--border);
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-link-btn.outline:hover {
+      color: #fff;
+      border-color: rgba(115, 231, 255, 0.3);
+    }
+  </style>
+</head>
+
+<body class="scanlines">
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="dot-grid"></div>
+
+  <div class="boot-card">
+    <div class="boot-glyph">◈</div>
+
+    <div>
+      <div class="boot-title">Shadow <span>Monarch</span></div>
+      <div class="boot-sub" style="margin-top:8px;">System Initializing…</div>
+    </div>
+
+    <div class="boot-progress">
+      <div class="boot-track">
+        <div class="boot-fill" id="boot-fill"></div>
+      </div>
+      <div class="boot-pct" id="boot-pct">0%</div>
+    </div>
+
+    <div class="nav-links" id="nav-links" style="opacity:0;">
+      <a class="nav-link-btn primary" href="pages/login.html">
+        ⚡ Enter System
+      </a>
+      <a class="nav-link-btn outline" href="pages/dashboard.html">
+        Skip Login
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Animate percentage counter
+    let pct = 0;
+    const pctEl = document.getElementById('boot-pct');
+    const navEl = document.getElementById('nav-links');
+    const timer = setInterval(() => {
+      pct = Math.min(pct + Math.random() * 4, 100);
+      pctEl.textContent = Math.floor(pct) + '%';
+      if (pct >= 100) {
+        clearInterval(timer);
+        pctEl.textContent = '100%';
+        setTimeout(() => {
+          navEl.style.transition = 'opacity 0.5s ease';
+          navEl.style.opacity = '1';
+        }, 400);
+      }
+    }, 60);
+  </script>
+</body>
+
+</html>

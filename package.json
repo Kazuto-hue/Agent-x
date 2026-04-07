@@ -1,0 +1,14 @@
+{
+  "name": "shadow-monarch-system-root",
+  "version": "1.0.0",
+  "description": "Root orchestration for Shadow Monarch Backend and UI",
+  "main": "index.js",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "npx -y serve -l 3000 ./shadow-monarch-project/shadow-monarch-project",
+    "dev": "npx -y concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "keywords": ["shadow-monarch", "integrated", "agent-x"],
+  "author": "Shadow Monarch Core Team",
+  "license": "ISC"
+}
