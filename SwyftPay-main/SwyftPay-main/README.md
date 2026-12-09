@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="[YOUR_GITHUB_REPO LINK]">GitHub</a> ·
+  <a href="https://github.com/Kazuto-hue/Agent-x">GitHub</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://algorand.co/agentic-commerce/x402/developers">x402</a>
 </p>
@@ -53,8 +53,8 @@
 ## Quick start
 
 ```bash
-git clone [YOUR_GITHUB_REPO LINK].git
-cd SwyftPay
+git clone https://github.com/Kazuto-hue/Agent-x.git
+cd Agent-x/SwyftPay-main/SwyftPay-main
 npm install
 cp .env.template .env
 # 1) Set DEPLOYER_MNEMONIC (25-word TestNet phrase), then:
