@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Payment infrastructure that lets autonomous AI agents pay for APIs on their own, safely.</strong><br />
-  🏆 Winner, Agent-X Hackathon 2025
+  🏆 Winner, InnovateX 4.0 (Presidency University, 2026)
 </p>
 
 <p align="center">
